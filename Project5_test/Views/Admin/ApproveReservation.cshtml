@@ -1,0 +1,41 @@
+﻿@model IEnumerable<Project5_test.Models.RoomReservation>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Room</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var res in Model)
+{
+    <tr>
+        <td>@res.User.FirstName</td>
+        <td>@res.User.LastName</td>
+        <td>@res.Room.RoomName</td>
+        <td>@res.Status.StatusName</td>
+        <td>
+            @if(res.StatusId == 1) 
+            {
+                <form asp-action="ApproveReservation" method="post" style="display:inline;">
+                    <input type="hidden" name="id" value="@res.ReservationId" />
+                    <button class="btn btn-success btn-sm">Approve</button>
+                </form>
+
+                <form asp-action="RejectReservation" method="post" style="display:inline;">
+                    <input type="hidden" name="id" value="@res.ReservationId" />
+                    <button class="btn btn-danger btn-sm">Reject</button>
+                </form>
+            }
+            else
+            {
+                <span class="text-muted">Processed</span>
+            }
+        </td>
+    </tr>
+}
+    </tbody>
+</table>

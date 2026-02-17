@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - Book Website</title>
+
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="~/css/catpage.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div  asp-controller="Home" asp-action="Index" class="logo">Book</div>
+        <nav>
+            <ul class="nav-links">
+                <li>
+                    <a asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+                <li>
+                    <a asp-controller="Profile" asp-action="Index">Profile</a>
+                </li>
+                <li>
+                    <a asp-controller="Home" asp-action="Categories">Categories</a>
+                </li>
+                <li>
+                    <a asp-controller="Home" asp-action="Contact">Contact</a>
+                </li>
+                <li>
+                    <a asp-controller="Home" asp-action="About">About</a>
+                </li>
+                <li>
+                    <a asp-controller="Account" asp-action="Login" class="login-btn">
+                        Login
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main content injected here -->
+    <main >
+        @RenderBody()
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="footer-col">
+                <ul>
+                    <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                    <li><a asp-controller="Home" asp-action="About">About</a></li>
+                    <li><a asp-controller="Home" asp-action="Contact">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col footer-center">
+                <div  asp-controller="Home" asp-action="Index" class="footer-logo">Book</div>
+                <p class="footer-desc">
+                    Lorem Ipsum Dolor Sit Amet, Consectetur Adipiscing Elit. Quisque Non Sodales Nibh. Proin Metus Dolor.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <ul>
+                    <li><a asp-controller="Services" asp-action="Index">Services</a></li>
+                    <li><a asp-controller="Authors" asp-action="Index">Authors</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="copyright">
+                &copy; 2026 All Rights Reserved - My Website
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fas fa-phone"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

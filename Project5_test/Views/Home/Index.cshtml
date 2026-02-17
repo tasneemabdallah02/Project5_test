@@ -1,0 +1,198 @@
+﻿@model Project5_test.Models.User
+@{
+    Layout = "/Views/Shared/_Layoutupdated.cshtml";
+}
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+        --bg-tan: #D6CCC2;
+            --accent-tan: #e7d6ca;
+            --button-brown: #bba496;
+            --text-dark: black;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background Split Effect */
+        .bg-split {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 41%; /* Matches the visual split in the image */
+            height: 100%;
+            background-color: var(--bg-tan);
+            z-index: -1;
+        }
+
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 80px;
+            background-color: var(--bg-tan); /* Header is full-width tan background */
+        }
+
+        .logo {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 3rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+            nav ul li a {
+                text-decoration: none;
+                color: var(--text-dark);
+                font-weight: 400;
+            }
+
+        .login-btn {
+            background-color: var(--button-brown);
+            border: none;
+            padding: 8px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            opacity: 0.8;
+        }
+
+        /* Main Layout */
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            height: calc(100vh - 100px);
+            align-items: center;
+        }
+
+        .hero-content {
+            flex: 1;
+            padding-right: 50px;
+        }
+
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 4.5rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            max-width: 400px;
+            margin-bottom: 40px;
+        }
+
+        .cta-btn {
+            background-color: var(--button-brown);
+            color: #333;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .hero-image {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .accent-card {
+            width: 350px;
+            height: 450px;
+        background-color: #E3D5CC;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .floating-book {
+            position: absolute;
+            width: 120%; /* Makes the book overlap the edges */
+            max-width: 500px;
+            z-index: 2;
+            filter: drop-shadow(20px 20px 30px rgba(0,0,0,0.2));
+        }
+
+        @@media (max-width: 900px) {
+            .bg-split {
+                width: 0;
+            }
+
+            header {
+                background-color: white;
+            }
+
+            .container {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .hero-content {
+                text-align: center;
+                padding: 0;
+            }
+
+            .main-title {
+                font-size: 3rem;
+            }
+
+            .floating-book {
+                width: 90%;
+            }
+        }
+    </style>
+    <!-- Main Background Split -->
+    <div class="bg-split"></div>
+
+    @* <header>
+        <div class="logo">Book</div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Peofile</a></li> <!-- Kept typo from image -->
+                <li><a href="#">Contact</a></li>
+                <li><a href="#">About</a></li>
+                <li><button class="login-btn">Login</button></li>
+            </ul>
+        </nav>
+    </header> *@
+
+    <main class="container">
+        <section class="hero-content">
+            <h1 class="main-title">Library Book</h1>
+            <p class="description">
+                Read Books And Spend Time With Kids For An Afternoon In An Event Hosted By The Lily River Children's Foundation. Volunteer Now.
+            </p>
+            <button  asp-controller="Books" asp-action="Bookcat" class="cta-btn">Let's Read</button>
+        </section>
+
+        <section class="hero-image">
+            <div class="accent-card"></div>
+            <img src="/Images/bookhome.png" alt="Open Book" class="floating-book">
+        </section>
+    </main>
+

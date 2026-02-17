@@ -1,0 +1,20 @@
+﻿@model Project5_test.Models.Book
+
+<form asp-action="EditBook" method="post">
+
+    <input type="hidden" asp-for="BookId" />
+
+    <label>Title</label>
+    <input asp-for="BookName" class="form-control" />
+
+    <label>Author</label>
+    <input asp-for="Author" class="form-control" />
+
+    <label>Category</label>
+    <input asp-for="Category" class="form-control" />
+
+
+    <br />
+    <button type="submit" class="btn btn-primary">Update</button>
+
+</form>

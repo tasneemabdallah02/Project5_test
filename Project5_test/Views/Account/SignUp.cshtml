@@ -1,0 +1,201 @@
+﻿@model Project5_test.Models.User
+@{
+    Layout = null;
+}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: url('/Images/log_re.jpg') no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-right: 120px;
+        }
+
+        .login-card {
+            width: 400px;
+            padding: 40px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            color: white;
+        }
+
+        .login-card h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* Floating Input */
+        .field {
+            position: relative;
+            margin-bottom: 18px;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 20px 12px 8px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            background: rgba(255,255,255,0.25);
+            color: white;
+        }
+
+        .field span {
+            position: absolute;
+            left: 10px;
+            top: 12px;
+            font-size: .85rem;
+            color: rgba(255,255,255,.7);
+            pointer-events: none;
+            transition: .3s;
+        }
+
+        .field input:focus + span,
+        .field input:not(:placeholder-shown) + span {
+            top: 3px;
+            font-size: .7rem;
+            color: #00bfff;
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: .8rem;
+            margin: 10px 0;
+        }
+
+        .options label {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .options span {
+            cursor: pointer;
+            color: #aad4ff;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            background: rgba(255,255,255,0.35);
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .btn-login:hover {
+            background: white;
+            color: #333;
+        }
+
+        .divider {
+            margin: 25px 0;
+            border-top: 1px solid rgba(255,255,255,.25);
+            position: relative;
+        }
+
+        .divider span {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: .75rem;
+            background: transparent;
+            padding: 0 10px;
+        }
+
+        .google-btn {
+            width: 100%;
+            background: none;
+            border: none;
+            color: rgba(255,255,255,.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: .8rem;
+            cursor: pointer;
+        }
+
+        .google-btn img {
+            width: 18px;
+        }
+    .error-text {
+        color: #ff4d4d;
+        font-size: 0.75rem;
+        display: block;
+        margin-top: 5px;
+    }
+</style>
+
+<form class="login-card" asp-action="SignUp" method="post">
+
+    <h2>Open A Book</h2>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div style="color: #ff4d4d; font-size: 0.8rem; margin-bottom: 10px;">
+            Please correct the errors below.
+        </div>
+    }
+
+    <div class="row">
+        <div class="field">
+            <input name="FirstName" type="text" placeholder=" " required />
+            <span>First Name</span>
+        </div>
+        <div class="field">
+            <input name="LastName" type="text" placeholder=" " required />
+            <span>Last Name</span>
+        </div>
+    </div>
+
+    <div class="field">
+        <input name="Email" type="email" placeholder=" " required />
+        <span>Email</span>
+        <span class="error-text">@Html.ValidationMessageFor(m => m.Email)</span>
+    </div>
+
+    <div class="field">
+        <input name="Password" type="password" placeholder=" " required />
+        <span>Password</span>
+    </div>
+
+    <div class="field">
+        <input name="confirmPassword" type="password" placeholder=" " required />
+        <span>Confirm-Password</span>
+    </div>
+
+    <button type="submit" class="btn-login">SignUp</button>
+
+    <div class="divider"><span>or</span></div>
+
+    <button class="google-btn" type="button">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg">
+        Sign up with Google
+    </button>
+</form>
+
+

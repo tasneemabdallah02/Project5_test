@@ -1,0 +1,61 @@
+﻿@model IEnumerable<Project5_test.Models.RoomReservation>
+
+<h2>Manage Room Reservations</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>User Name</th>
+            <th>Room Name</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.User?.FirstName</td> @* تأكد من اسم الحقل في جدول اليوزر (Name أو UserName) *@
+                <td>@item.Room?.RoomName</td>
+                <td>@item.ReservationDate?.ToString("yyyy-MM-dd")</td>
+                <td>@item.StartTime - @item.EndTime</td>
+                <td>
+                    @if (item.StatusId == 1)
+                    {
+                        <span class="badge bg-warning">Pending</span>
+                    }
+                    else if (item.StatusId == 2)
+                    {
+
+                        <span class="badge bg-success">Approved</span>
+                    }
+                    else
+                    {
+
+                        <span class="badge bg-danger">Rejected</span>
+                    }
+                </td>
+                <td>
+                    @if (item.StatusId == 1) // الأزرار تظهر فقط إذا كانت الحالة "انتظار"
+                    {
+                        <form asp-action="ApproveReservation" method="post" style="display:inline;">
+                            <input type="hidden" name="id" value="@item.ReservationId" />
+                            <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                        </form>
+
+                        <form asp-action="RejectReservation" method="post" style="display:inline;">
+                            <input type="hidden" name="id" value="@item.ReservationId" />
+                            <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span>No Actions</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,170 @@
+﻿@model List<Project5_test.Models.Book>
+
+<style>
+    @@import url(https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css);
+    @@import url(https://fonts.googleapis.com/css?family=Raleway:400,500,700);
+
+    .cards-container {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 40px;
+    }
+
+    .snip1418 {
+        font-family: 'Raleway', Arial, sans-serif;
+        position: relative;
+        overflow: hidden;
+        min-width: 230px;
+        max-width: 315px;
+        width: 315px;
+        background: #ffffff;
+        text-align: left;
+        color: #000000;
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.15);
+        font-size: 16px;
+        perspective: 20em;
+    }
+
+        .snip1418 * {
+            box-sizing: border-box;
+            transition: all 0.3s ease-out;
+        }
+
+        .snip1418 img {
+            width: 100%;
+        }
+
+        .snip1418 .add-to-cart {
+            position: absolute;
+            top: 0;
+            right: 0;
+            padding-right: 10px;
+            color: #ffffff;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            opacity: 0;
+            background-color: #409ad5;
+            transform: rotateX(-90deg);
+            transform-origin: 100% 0;
+        }
+
+            .snip1418 .add-to-cart i {
+                display: inline-block;
+                margin-right: 10px;
+                width: 40px;
+                line-height: 40px;
+                text-align: center;
+                background-color: #164666;
+                color: #ffffff;
+                font-size: 1.4em;
+            }
+
+        .snip1418 figcaption {
+            padding: 20px;
+        }
+
+        .snip1418 h3 {
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .snip1418 p {
+            font-size: 0.9em;
+            letter-spacing: 1px;
+        }
+
+        .snip1418 .price {
+            font-weight: 500;
+            font-size: 1.5em;
+            line-height: 48px;
+        }
+
+        .snip1418 a {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+        }
+
+        .snip1418:hover .add-to-cart {
+            opacity: 1;
+            transform: rotateX(0deg);
+        }
+</style>
+
+
+@* <div class="cards-container">
+
+    <figure class="snip1418">
+        <img src="~/Images/book1.png" />
+        <div class="add-to-cart"><i class="ion-android-add"></i><span>Add to Cart</span></div>
+        <figcaption>
+            <h3>Book</h3>
+            <p>All this modern technology just makes people try to do everything at once.</p>
+            <div class="price"><s>$24.00</s>$19.00</div>
+        </figcaption>
+        <a href="#"></a>
+    </figure>
+
+    <figure class="snip1418">
+        <img src="~/Images/book2.png" />
+        <div class="add-to-cart"><i class="ion-android-add"></i><span>Add to Cart</span></div>
+        <figcaption>
+            <h3>Book</h3>
+            <p>If you do the job badly enough, sometimes you don't get asked to do it again.</p>
+            <div class="price"><s>$24.00</s>$19.00</div>
+        </figcaption>
+        <a href="#"></a>
+    </figure>
+
+    <figure class="snip1418">
+        <img src="~/Images/book3.png" />
+        <form asp-action="AddBorrowRequest" asp-controller="Books" method="post">
+            <input type="hidden" name="bookId" value="@item.BookId" />
+            <button type="submit" class="add-to-cart">
+                <i class="ion-android-add"></i>
+                <span>Add to Cart</span>
+            </button>
+        </form>
+
+        <figcaption>
+            <h3>Book</h3>
+            <p>If your knees aren't green by the end of the day, you ought to seriously re-examine your life.</p>
+            <div class="price"><s>$24.00</s>$19.00</div>
+        </figcaption>
+        <a href="#"></a>
+    </figure>
+
+</div> *@
+<div class="cards-container">
+
+    @foreach (var item in Model)
+    {
+        <figure class="snip1418">
+            <img src="~/Images/@item.ImagePath" />
+
+            <form asp-action="BorrowRequest" asp-controller="Books" method="post">
+                <input type="hidden" name="bookId" value="@item.BookId" />
+                <button type="submit" class="add-to-cart">
+                    <i class="ion-android-add"></i>
+                    <span>Add to Cart</span>
+                </button>
+            </form>
+
+            <figcaption>
+                <h3>@item.BookName</h3>
+                <p>@item.Author</p>
+                <div class="price">$@item.BookId</div>
+            </figcaption>
+            <a href="#"></a>
+        </figure>
+    }
+
+</div>
+

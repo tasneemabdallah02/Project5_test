@@ -1,0 +1,20 @@
+﻿@model Project5_test.Models.User
+
+<h2>User Details: @Model.FirstName</h2>
+
+<p>Email: @Model.Email</p>
+
+<h4>Borrowings</h4>
+@if (Model.Borrowings != null && Model.Borrowings.Any())
+{
+    <ul>
+        @foreach (var borrow in Model.Borrowings)
+        {
+            <li>@borrow.Book.BookName - Status: @borrow.Status.StatusName</li>
+        }
+    </ul>
+}
+else
+{
+    <p>No borrowings yet.</p>
+}

@@ -1,0 +1,43 @@
+﻿@model List<Project5_test.Models.Borrowing>
+
+<h2>Borrow Requests</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Book</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var borrow in Model)
+        {
+            <tr>
+                <td>@borrow.User.FirstName</td>
+                <td>@borrow.Book.BookName</td>
+                <td>@borrow.BorrowDate?.ToString("yyyy-MM-dd")</td>
+                <td>@borrow.Status.StatusName</td>
+                <td>
+                    @if (borrow.StatusId == 1)
+                    {
+                        <form asp-action="ConfirmBorrow" asp-controller="Admin" method="post" style="display:inline;">
+                            <input type="hidden" name="id" value="@borrow.BookId" />
+                            <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                        </form>
+                        <form asp-action="RejectBorrow" asp-controller="Admin" method="post" style="display:inline;">
+                            <input type="hidden" name="id" value="@borrow.BookId" />
+                            <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span>N/A</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
