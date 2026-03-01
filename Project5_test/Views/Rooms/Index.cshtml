@@ -1,4 +1,4 @@
-﻿@model IEnumerable<Project5_test.Models.Room>
+﻿@* @model IEnumerable<Project5_test.Models.Room>
 
 <div class="container">
     <h3>Test: Reserve a Room</h3>
@@ -9,7 +9,7 @@
                 <h5>@room.RoomName</h5>
                 <p>Capacity: @room.Capacity persons</p>
 
-                <form asp-controller="Rooms" asp-action="Reserve" method="post">
+                <form asp-controller="Room" asp-action="Reserve" method="post">
                     <input type="hidden" name="roomId" value="@room.RoomId" />
 
                     <div class="mb-2">
@@ -27,4 +27,4 @@
             </div>
         }
     </div>
-</div>
+</div> *@

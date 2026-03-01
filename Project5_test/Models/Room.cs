@@ -13,7 +13,17 @@ public partial class Room
 
     public int? StatusId { get; set; }
 
+    public string? Roomstatus { get; set; }
+
+    public DateOnly? RoomsDate { get; set; }
+
+    public DateOnly? RoomsTime { get; set; }
+
+    public int? UserId { get; set; }
+
     public virtual ICollection<RoomReservation> RoomReservations { get; set; } = new List<RoomReservation>();
 
     public virtual Status? Status { get; set; }
+
+    public virtual User? User { get; set; }
 }

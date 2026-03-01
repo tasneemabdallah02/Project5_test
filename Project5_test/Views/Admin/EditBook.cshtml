@@ -1,20 +1,183 @@
 ﻿@model Project5_test.Models.Book
+@{
+    Layout = "/Views/Shared/_LayoutDash.cshtml";
+}
 
-<form asp-action="EditBook" method="post">
+<style>
+    .edit-book-page {
+        padding: 2rem;
+        background-color: var(--bg-primary);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+    }
 
-    <input type="hidden" asp-for="BookId" />
+    .form-container {
+        background-color: var(--bg-secondary);
+        border-radius: 20px;
+        padding: 2.5rem;
+        width: 100%;
+        max-width: 700px;
+        border: 1px solid var(--bg-tertiary);
+        box-shadow: var(--card-shadow);
+    }
 
-    <label>Title</label>
-    <input asp-for="BookName" class="form-control" />
+    .form-header {
+        margin-bottom: 2rem;
+        border-bottom: 1px solid var(--bg-tertiary);
+        padding-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
 
-    <label>Author</label>
-    <input asp-for="Author" class="form-control" />
+        .form-header h2 {
+            color: var(--text-primary);
+            font-weight: 800;
+            margin: 0;
+        }
 
-    <label>Category</label>
-    <input asp-for="Category" class="form-control" />
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
 
+        .form-group label {
+            display: block;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
 
-    <br />
-    <button type="submit" class="btn btn-primary">Update</button>
+    .form-control {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        border-radius: 12px;
+        background-color: var(--bg-primary);
+        border: 1px solid var(--bg-tertiary);
+        color: var(--text-primary);
+        transition: all 0.3s ease;
+    }
 
-</form>
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(109, 90, 205, 0.2);
+        }
+
+    .image-preview-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 1.5rem;
+        padding: 1.5rem;
+        background: rgba(109, 90, 205, 0.05);
+        border-radius: 15px;
+        border: 2px dashed var(--bg-tertiary);
+    }
+
+    .preview-img {
+        width: 120px;
+        height: 170px;
+        border-radius: 10px;
+        object-fit: cover;
+        box-shadow: var(--card-shadow);
+        border: 2px solid var(--accent-primary);
+    }
+
+    .btn-submit {
+        background: var(--gradient-primary);
+        color: white;
+        padding: 0.8rem 2rem;
+        border-radius: 12px;
+        border: none;
+        font-weight: 700;
+        width: 100%;
+        cursor: pointer;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--neon-glow);
+        }
+
+    .btn-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        color: var(--text-secondary);
+        text-decoration: none;
+        margin-bottom: 1.5rem;
+        font-size: 0.9rem;
+        transition: 0.3s;
+    }
+
+        .btn-back:hover {
+            color: var(--accent-primary);
+        }
+</style>
+
+<div class="edit-book-page">
+    <div class="form-container">
+        <a asp-action="BooksManagement" class="btn-back">
+            <i class="fas fa-arrow-left"></i> Back to Catalog
+        </a>
+
+        <div class="form-header">
+            <i class="fas fa-edit fa-2x" style="color: var(--accent-primary)"></i>
+            <h2>Edit Book Details</h2>
+        </div>
+
+        <form asp-action="EditBook" method="post">
+            <input type="hidden" asp-for="BookId" />
+
+            <!-- عرض صورة الكتاب الحالية -->
+            <div class="image-preview-container">
+                <span style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 5px;">Current Cover</span>
+                <img src="@(string.IsNullOrEmpty(Model.ImagePath) ? "/images/default-book.png" : Model.ImagePath)"
+                     class="preview-img" alt="Book Cover" id="bookPreview"
+                     onerror="this.src='https://via.placeholder.com/120x170?text=No+Cover'" />
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-bookmark"></i> Book Title</label>
+                <input asp-for="BookName" class="form-control" placeholder="Enter book title..." required />
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-user-nib"></i> Author Name</label>
+                <input asp-for="Author" class="form-control" placeholder="Enter author name..." required />
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-tags"></i> Category</label>
+                <select asp-for="Category" class="form-control" required>
+                    <option value="">-- Select Category --</option>
+                    <option value="History">History</option>
+                    <option value="Sciences">Sciences</option>
+                    <option value="Math">Math</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Literature">Literature</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-image"></i> Image Path URL</label>
+                <input asp-for="ImagePath" class="form-control" placeholder="Enter image URL..."
+                       oninput="document.getElementById('bookPreview').src = this.value" />
+                <small style="color: var(--text-secondary); font-size: 0.75rem;">Updating the URL will refresh the preview above.</small>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                <i class="fas fa-save"></i> Save Changes & Update
+            </button>
+        </form>
+    </div>
+</div>

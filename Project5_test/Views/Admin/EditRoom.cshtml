@@ -1,0 +1,192 @@
+﻿@model Project5_test.Models.Room
+@{
+    Layout = "/Views/Shared/_LayoutDash.cshtml";
+}
+
+<style>
+    .edit-room-page {
+        padding: 2rem;
+        background-color: var(--bg-primary);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .form-container {
+        background-color: var(--bg-secondary);
+        border-radius: 20px;
+        padding: 2.5rem;
+        width: 100%;
+        max-width: 700px;
+        border: 1px solid var(--bg-tertiary);
+        box-shadow: var(--card-shadow);
+    }
+
+    .form-header {
+        margin-bottom: 2rem;
+        border-bottom: 1px solid var(--bg-tertiary);
+        padding-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+        .form-header h2 {
+            color: var(--text-primary);
+            font-weight: 800;
+            margin: 0;
+        }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+        .form-group label {
+            display: block;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+    .form-control {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        border-radius: 12px;
+        background-color: var(--bg-primary);
+        border: 1px solid var(--bg-tertiary);
+        color: var(--text-primary);
+        transition: all 0.3s ease;
+    }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(109, 90, 205, 0.2);
+        }
+
+    .room-icon-display {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 1.5rem;
+        padding: 1.5rem;
+        background: rgba(109, 90, 205, 0.05);
+        border-radius: 15px;
+        border: 2px dashed var(--bg-tertiary);
+    }
+
+    .icon-box {
+        width: 80px;
+        height: 80px;
+        background: var(--gradient-primary);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2rem;
+        box-shadow: var(--neon-glow);
+    }
+
+    .btn-submit {
+        background: var(--gradient-primary);
+        color: white;
+        padding: 0.8rem 2rem;
+        border-radius: 12px;
+        border: none;
+        font-weight: 700;
+        width: 100%;
+        cursor: pointer;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--neon-glow);
+        }
+
+    .btn-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        color: var(--text-secondary);
+        text-decoration: none;
+        margin-bottom: 1.5rem;
+        font-size: 0.9rem;
+        transition: 0.3s;
+    }
+
+        .btn-back:hover {
+            color: var(--accent-primary);
+        }
+</style>
+
+<div class="edit-room-page">
+
+    <div class="form-container">
+        @if (TempData["RoomSuccess"] != null)
+{
+    <div class="custom-alert alert-success">
+        <i class="fas fa-check-circle"></i>
+        <span>@TempData["RoomSuccess"]</span>
+    </div>
+}
+
+@if (TempData["RoomError"] != null)
+{
+    <div class="custom-alert alert-danger">
+        <i class="fas fa-exclamation-circle"></i>
+        <span>@TempData["RoomError"]</span>
+    </div>
+}
+        <a asp-action="RoomsManagement" class="btn-back">
+            <i class="fas fa-arrow-left"></i> Back to Rooms List
+        </a>
+
+        <div class="form-header">
+            <i class="fas fa-door-open fa-2x" style="color: var(--accent-primary)"></i>
+            <h2>Edit Room Details</h2>
+        </div>
+
+        <form asp-action="EditRoom" method="post">
+            <input type="hidden" asp-for="RoomId" />
+
+            @Html.AntiForgeryToken()
+            <div class="room-icon-display">
+                <div class="icon-box">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <span style="font-size: 0.8rem; color: var(--text-secondary);">Room Configuration</span>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-signature"></i> Room Name</label>
+                <input asp-for="RoomName" class="form-control" placeholder="e.g. Study Room A" required />
+                <span asp-validation-for="RoomName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-users"></i> Capacity (Persons)</label>
+                <input asp-for="Capacity" type="number" class="form-control" placeholder="Enter max capacity..." required />
+                <span asp-validation-for="Capacity" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-clock"></i> Available Time / Duration</label>
+                <input asp-for="RoomsTime" type="time" class="form-control" required />
+                <span asp-validation-for="RoomsTime" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                <i class="fas fa-save"></i> Update Room Details
+            </button>
+        </form>
+    </div>
+</div> 

@@ -15,11 +15,13 @@ public partial class Book
 
     public int? StatusId { get; set; }
 
+    public string? ImagePath { get; set; }
+
+    public string? BooksStatus { get; set; }
+
     public virtual ICollection<Borrowing> Borrowings { get; set; } = new List<Borrowing>();
 
     public virtual Category? Category { get; set; }
 
     public virtual Status? Status { get; set; }
-    public string? ImagePath { get; set; }
-
 }

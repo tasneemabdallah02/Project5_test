@@ -15,6 +15,8 @@ public partial class MyDbContext : DbContext
     {
     }
 
+    public virtual DbSet<Activity> Activities { get; set; }
+
     public virtual DbSet<Blacklist> Blacklists { get; set; }
 
     public virtual DbSet<Book> Books { get; set; }
@@ -24,6 +26,8 @@ public partial class MyDbContext : DbContext
     public virtual DbSet<Category> Categories { get; set; }
 
     public virtual DbSet<Feedback> Feedbacks { get; set; }
+
+    public virtual DbSet<Notification> Notifications { get; set; }
 
     public virtual DbSet<Room> Rooms { get; set; }
 
@@ -39,6 +43,27 @@ public partial class MyDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<Activity>(entity =>
+        {
+            entity.HasKey(e => e.ActivityId).HasName("PK__Activiti__45F4A791AAD0AC2A");
+
+            entity.Property(e => e.Action)
+                .HasMaxLength(300)
+                .IsUnicode(false);
+            entity.Property(e => e.Color)
+                .HasMaxLength(20)
+                .IsUnicode(false);
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
+            entity.Property(e => e.Icon)
+                .HasMaxLength(50)
+                .IsUnicode(false);
+            entity.Property(e => e.UserName)
+                .HasMaxLength(150)
+                .IsUnicode(false);
+        });
+
         modelBuilder.Entity<Blacklist>(entity =>
         {
             entity.HasKey(e => e.BlacklistId).HasName("PK__Blacklis__AFDBF418673FD680");
@@ -67,6 +92,11 @@ public partial class MyDbContext : DbContext
             entity.Property(e => e.BookName)
                 .HasMaxLength(200)
                 .IsUnicode(false);
+            entity.Property(e => e.BooksStatus)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasDefaultValue("Active");
+            entity.Property(e => e.ImagePath).HasMaxLength(255);
 
             entity.HasOne(d => d.Category).WithMany(p => p.Books)
                 .HasForeignKey(d => d.CategoryId)
@@ -128,6 +158,28 @@ public partial class MyDbContext : DbContext
                 .HasConstraintName("FK__Feedback__UserId__656C112C");
         });
 
+        modelBuilder.Entity<Notification>(entity =>
+        {
+            entity.HasKey(e => e.NotificationId).HasName("PK__Notifica__20CF2E12EA87A154");
+
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
+            entity.Property(e => e.Icon)
+                .HasMaxLength(50)
+                .IsUnicode(false);
+            entity.Property(e => e.IsRead).HasDefaultValue(false);
+            entity.Property(e => e.Message)
+                .HasMaxLength(500)
+                .IsUnicode(false);
+            entity.Property(e => e.Title)
+                .HasMaxLength(200)
+                .IsUnicode(false);
+            entity.Property(e => e.Type)
+                .HasMaxLength(50)
+                .IsUnicode(false);
+        });
+
         modelBuilder.Entity<Room>(entity =>
         {
             entity.HasKey(e => e.RoomId).HasName("PK__Rooms__3286393979394C7B");
@@ -135,10 +187,18 @@ public partial class MyDbContext : DbContext
             entity.Property(e => e.RoomName)
                 .HasMaxLength(100)
                 .IsUnicode(false);
+            entity.Property(e => e.Roomstatus)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasDefaultValue("Active");
 
             entity.HasOne(d => d.Status).WithMany(p => p.Rooms)
                 .HasForeignKey(d => d.StatusId)
                 .HasConstraintName("FK__Rooms__StatusId__571DF1D5");
+
+            entity.HasOne(d => d.User).WithMany(p => p.Rooms)
+                .HasForeignKey(d => d.UserId)
+                .HasConstraintName("FK_Rooms_Users");
         });
 
         modelBuilder.Entity<RoomReservation>(entity =>
@@ -149,6 +209,10 @@ public partial class MyDbContext : DbContext
                 .HasComputedColumnSql("(dateadd(hour,(2),[Start_Time]))", false)
                 .HasColumnName("End_Time");
             entity.Property(e => e.ReservationDate).HasColumnName("Reservation_Date");
+            entity.Property(e => e.RoomReservation1)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("RoomReservation");
             entity.Property(e => e.StartTime).HasColumnName("Start_Time");
 
             entity.HasOne(d => d.Room).WithMany(p => p.RoomReservations)
@@ -181,6 +245,10 @@ public partial class MyDbContext : DbContext
 
             entity.HasIndex(e => e.Email, "UQ__Users__A9D105349D27955E").IsUnique();
 
+            entity.Property(e => e.AccountStatus)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasDefaultValue("Active");
             entity.Property(e => e.Email)
                 .HasMaxLength(150)
                 .IsUnicode(false);

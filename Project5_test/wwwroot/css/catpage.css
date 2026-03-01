@@ -1,4 +1,4 @@
-* {
+/** {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -11,12 +11,22 @@
     --text-white: #fdfdfd;
 }
 
-body {
-    font-family: 'Poppins', sans-serif;
+html, body {
+    height: 100%;
 }
 
+body {
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-content {
+    flex: 1;
+}*/
+
 /* --- NAVBAR STYLES --- */
-.navbar {
+/*.navbar {
     background-color: var(--tan-bg);
     display: flex;
     justify-content: space-between;
@@ -43,20 +53,40 @@ body {
         color: var(--text-dark);
         font-size: 1.1rem;
         font-weight: 400;
+    }*/
+
+/* ????? ??? ?????? ????? ???????? ????? ???? */
+/*.auth-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile-link {
+    display: flex;
+    align-items: center;
+    transition: opacity 0.3s;
+}
+
+    .profile-link:hover {
+        opacity: 0.8;
     }
 
 .login-btn {
     background-color: var(--button-bg);
+    color: var(--text-dark) !important;
     border: none;
-    padding: 10px 35px;
+    padding: 8px 25px;
     border-radius: 30px;
     font-family: 'Poppins', sans-serif;
     font-size: 1rem;
     cursor: pointer;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-}
+    text-decoration: none;
+}*/
+
 /* --- FOOTER STYLES --- */
-.main-footer {
+/*.main-footer {
     background-color: var(--tan-bg);
     padding: 40px 80px 10px 80px;
     margin-top: auto;
@@ -69,25 +99,21 @@ body {
     margin-bottom: 30px;
 }
 
-.footer-col {
-    flex: 1;
+.footer-col ul {
+    list-style: none;
 }
 
-    .footer-col ul {
-        list-style: none;
+    .footer-col ul li a {
+        text-decoration: none;
+        color: var(--text-white);
+        font-family: 'Playfair Display', serif;
+        font-size: 1.1rem;
+        line-height: 2;
     }
-
-        .footer-col ul li a {
-            text-decoration: none;
-            color: var(--text-white);
-            font-family: 'Playfair Display', serif;
-            font-size: 1.1rem;
-            line-height: 2;
-        }
 
 .footer-center {
     text-align: center;
-    flex: 2; /* Center column is wider */
+    flex: 2;
 }
 
 .footer-logo {
@@ -106,7 +132,6 @@ body {
     margin: 0 auto;
 }
 
-/* Footer Bottom Strip */
 .footer-bottom {
     border-top: 1px solid rgba(0,0,0,0.15);
     padding-top: 15px;
@@ -133,23 +158,210 @@ body {
     .social-icons a {
         color: var(--text-white);
         font-size: 1.1rem;
-        text-decoration: none;
     }
 
-/* Responsive adjustments */
 @media (max-width: 768px) {
-    .navbar, .footer-top, .footer-bottom {
+    .navbar {
+        padding: 10px 20px;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .footer-top {
         flex-direction: column;
-        text-align: center;
-        padding: 20px;
+        gap: 20px;
     }
 
     .social-icons {
         position: static;
         margin-top: 10px;
     }
+}*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --tan-bg: #0c0c0c;
+    --button-bg: #f3ae09;
+    --text-dark: #CCAF74;
+    --text-white: #CCAF74;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-content {
+    flex: 1;
+}
+
+/* --- NAVBAR STYLES --- */
+.navbar {
+    background-color: #0c0c0c;
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 80px;
+    height: 80px;
+}
+
+.logo {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 3rem;
+    color: #CCAF74;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+    .nav-links li a {
+        text-decoration: none;
+        color: #CCAF74;
+        font-size: 1.1rem;
+        font-weight: 400;
+    }
+
+/* ????? ??? ?????? ????? ???????? ????? ???? */
+.auth-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile-link {
+    display: flex;
+    align-items: center;
+    transition: opacity 0.3s;
+    color: #CCAF74;
+    text-decoration: none;
+}
+
+    .profile-link:hover {
+        opacity: 0.8;
+    }
+
+.login-btn {
+    background-color: #F6A706;
+    color: black !important;
+    border: none;
+    padding: 8px 25px;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-decoration: none;
+}
+
+/* --- FOOTER STYLES --- */
+.main-footer {
+    background-color: #0c0c0c;
+    padding: 40px 80px 10px 80px;
+    margin-top: auto;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+    .footer-col ul li a {
+        text-decoration: none;
+        color: #CCAF74;
+        font-family: 'Playfair Display', serif;
+        font-size: 1.1rem;
+        line-height: 2;
+    }
+
+.footer-center {
+    text-align: center;
+    flex: 2;
+}
+
+.footer-logo {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 4rem;
+    color: #CCAF74;
+    line-height: 1;
+    margin-bottom: 10px;
+    text-decoration: none; /* ????? ???? ??? ???? ?????? */
+}
+
+.footer-desc {
+    color: #CCAF74;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.footer-bottom {
+    border-top: 1px solid #CCAF74;
+    padding-top: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.copyright {
+    color: #CCAF74;
+    font-size: 0.8rem;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+}
+
+.social-icons {
+    position: absolute;
+    right: 0;
+    display: flex;
+    gap: 15px;
+}
+
+    .social-icons a {
+        color: #CCAF74;
+        font-size: 1.1rem;
+        text-decoration: none;
+    }
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 10px 20px;
+    }
 
     .nav-links {
-        display: none; /* Hide nav on mobile for this example */
+        gap: 10px;
+    }
+
+    .footer-top {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .social-icons {
+        position: static;
+        margin-top: 10px;
     }
 }

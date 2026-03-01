@@ -1,7 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.Google;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using Project5_test.Models;
 using System.Diagnostics;
-using Microsoft.AspNetCore.Http; 
+
 
 namespace Project5_test.Controllers
 {
@@ -27,7 +31,7 @@ namespace Project5_test.Controllers
 
             if (user == null)
             {
-                ViewBag.msg = "Invalid Email or Password"; 
+                ViewBag.msg = "Invalid Email or Password";
                 return View();
             }
 
@@ -39,6 +43,12 @@ namespace Project5_test.Controllers
             if (user.Role == "Admin")
             {
                 return RedirectToAction("Dashboard", "Admin");
+            }
+
+            if (user.AccountStatus == "Block")
+            {
+                ViewBag.msg = "Sorry! You are Blocked";
+                return View();
             }
 
             return RedirectToAction("Index", "Home");
@@ -111,6 +121,53 @@ namespace Project5_test.Controllers
             }
             ViewBag.msg = "Email not found.";
             return View();
+        }
+
+        public IActionResult GoogleLogin()
+        {
+            var redirectUrl = Url.Action("GoogleResponse", "Account");
+            var properties = new AuthenticationProperties
+            {
+                RedirectUri = redirectUrl
+            };
+
+            return Challenge(properties, GoogleDefaults.AuthenticationScheme);
+        }
+        public async Task<IActionResult> GoogleResponse()
+        {
+            var result = await HttpContext.AuthenticateAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+
+            var claims = result.Principal.Identities
+                .FirstOrDefault().Claims
+                .Select(claim => new
+                {
+                    claim.Type,
+                    claim.Value
+                });
+
+            var email = claims.FirstOrDefault(x => x.Type.Contains("email"))?.Value;
+            var name = claims.FirstOrDefault(x => x.Type.Contains("name"))?.Value;
+
+            var user = _context.Users.FirstOrDefault(x => x.Email == email);
+
+            if (user == null)
+            {
+                user = new User
+                {
+                    Email = email,
+                    FirstName = name,
+                    Role = "Student"
+                };
+
+                _context.Users.Add(user);
+                _context.SaveChanges();
+            }
+
+            HttpContext.Session.SetInt32("UserId", user.UserId);
+            HttpContext.Session.SetString("UserName", user.FirstName);
+            HttpContext.Session.SetString("Role", user.Role ?? "Student");
+
+            return RedirectToAction("Index", "Home");
         }
     }
 }

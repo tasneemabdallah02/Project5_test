@@ -110,6 +110,7 @@
             color: #333;
         }
 
+
         .divider {
             margin: 25px 0;
             border-top: 1px solid rgba(255,255,255,.25);
@@ -124,6 +125,17 @@
             font-size: .75rem;
             background: transparent;
             padding: 0 10px;
+        }
+
+    .signup-link {
+        text-align: center;
+        margin-top: 15px;
+        font-size: 14px;
+    }
+
+        .signup-link a {
+            color: #fff;
+            font-weight: bold;
         }
 
         .google-btn {
@@ -189,6 +201,9 @@
     </div>
 
     <button type="submit" class="btn-login">SignUp</button>
+    <div class="signup-link">
+      You have an account? <a asp-action="Login">Login</a>
+    </div>
 
     <div class="divider"><span>or</span></div>
 

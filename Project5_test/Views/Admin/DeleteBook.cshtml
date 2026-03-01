@@ -1,5 +1,4 @@
 ﻿@model Project5_test.Models.Book
-
 <h2>Confirm Delete Book</h2>
 
 <p>Are you sure you want to delete the book: <strong>@Model.BookName</strong> by @Model.Author?</p>
@@ -8,4 +7,17 @@
     <input type="hidden" name="id" value="@Model.BookId" />
     <button type="submit" class="btn btn-danger">Yes, Delete</button>
     <a asp-action="BooksList" class="btn btn-secondary">Cancel</a>
-</form>
+</form>}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <script>
+        alert('@TempData["SuccessMessage"]');
+    </script>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <script>
+        alert('@TempData["ErrorMessage"]');
+    </script>
+}

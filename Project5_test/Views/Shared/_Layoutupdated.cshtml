@@ -9,40 +9,43 @@
     <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="~/css/catpage.css">
+
 </head>
 <body>
 
     <!-- NAVBAR -->
     <header class="navbar">
-        <div  asp-controller="Home" asp-action="Index" class="logo">Book</div>
+        <a asp-controller="Home" asp-action="Index" class="logo">Book</a>
         <nav>
             <ul class="nav-links">
-                <li>
-                    <a asp-controller="Home" asp-action="Index">Home</a>
-                </li>
-                <li>
-                    <a asp-controller="Profile" asp-action="Index">Profile</a>
-                </li>
-                <li>
-                    <a asp-controller="Home" asp-action="Categories">Categories</a>
-                </li>
-                <li>
-                    <a asp-controller="Home" asp-action="Contact">Contact</a>
-                </li>
-                <li>
-                    <a asp-controller="Home" asp-action="About">About</a>
-                </li>
-                <li>
-                    <a asp-controller="Account" asp-action="Login" class="login-btn">
-                        Login
-                    </a>
+                <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li><a asp-controller="Books" asp-action="BooksList">Categories</a></li>
+                <li><a asp-controller="Home" asp-action="Contact">Contact</a></li>
+                <li><a asp-controller="Home" asp-action="About">About</a></li>
+
+                <li class="auth-item">
+                    @if (Context.Session.GetInt32("UserId") != null)
+                    {
+                        <!-- أيقونة البروفايل بجانب زر Logout -->
+                        <a asp-controller="Profile" asp-action="Index" class="profile-link" title="Profile">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-person-circle" viewBox="0 0 16 16">
+                                <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+                                <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1" />
+                            </svg>
+                        </a>
+
+                        <a asp-controller="Account" asp-action="Logout" class="login-btn">Logout</a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account" asp-action="Login" class="login-btn">Login</a>
+                    }
                 </li>
             </ul>
         </nav>
     </header>
 
-    <!-- Main content injected here -->
-    <main >
+    <main class="page-content">
         @RenderBody()
     </main>
 
@@ -58,7 +61,7 @@
             </div>
 
             <div class="footer-col footer-center">
-                <div  asp-controller="Home" asp-action="Index" class="footer-logo">Book</div>
+                <div class="footer-logo">Book</div>
                 <p class="footer-desc">
                     Lorem Ipsum Dolor Sit Amet, Consectetur Adipiscing Elit. Quisque Non Sodales Nibh. Proin Metus Dolor.
                 </p>

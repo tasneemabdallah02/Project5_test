@@ -1,0 +1,196 @@
+﻿@model List<Project5_test.Models.Feedback>
+@{
+    Layout = "/Views/Shared/_LayoutDash.cshtml";
+}
+
+<style>
+    /* الحاوية الرئيسية */
+    .feedback-page {
+        padding: 2rem;
+        min-height: 100vh;
+        background-color: var(--bg-primary);
+        transition: background-color var(--transition-speed);
+    }
+
+    /* رأس الصفحة */
+    .feedback-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+        .feedback-header h2 {
+            color: var(--text-primary);
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+
+    .count-indicator {
+        background: var(--gradient-primary);
+        color: white;
+        padding: 0.5rem 1.25rem;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        box-shadow: var(--neon-glow);
+    }
+
+    /* بطاقة الجدول */
+    .feedback-card {
+        background-color: var(--bg-secondary);
+        border-radius: 16px;
+        border: 1px solid var(--bg-tertiary);
+        box-shadow: var(--card-shadow);
+        overflow: hidden;
+        transition: all var(--transition-speed);
+    }
+
+    /* تنسيق الجدول */
+    .table-container {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .modern-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+        .modern-table thead {
+            background-color: var(--bg-tertiary);
+        }
+
+        .modern-table th {
+            padding: 1.25rem;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            border-bottom: 1px solid var(--bg-tertiary);
+        }
+
+        .modern-table td {
+            padding: 1.5rem 1.25rem;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--bg-tertiary);
+            vertical-align: middle;
+        }
+
+        .modern-table tbody tr {
+            transition: background-color var(--transition-speed);
+        }
+
+            .modern-table tbody tr:hover {
+                background-color: rgba(109, 90, 205, 0.05);
+            }
+
+    /* عناصر مخصصة داخل الجدول */
+    .user-pill {
+        display: inline-block;
+        padding: 0.4rem 0.8rem;
+        background-color: var(--bg-tertiary);
+        color: var(--accent-secondary);
+        border-radius: 8px;
+        font-weight: 600;
+        font-family: monospace;
+        border: 1px solid rgba(67, 97, 238, 0.2);
+    }
+
+    .message-content {
+        max-width: 450px;
+        line-height: 1.6;
+        color: var(--text-primary);
+    }
+
+    .timestamp {
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    .empty-state {
+        padding: 5rem 2rem;
+        text-align: center;
+        color: var(--text-secondary);
+    }
+
+        .empty-state i {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+    /* تحسين للهواتف */
+    @@media (max-width: 768px) {
+        .feedback-page {
+            padding: 1rem;
+        }
+
+        .message-content {
+            max-width: 200px;
+        }
+    }
+</style>
+
+<div class="feedback-page">
+    <div class="feedback-header">
+        <h2>Feedbacks <span style="color: var(--accent-primary)">Dashboard</span></h2>
+        <div class="count-indicator">
+            <i class="fas fa-envelope-open-text mr-2"></i> @(Model?.Count ?? 0) Total Entries
+        </div>
+    </div>
+
+    <div class="feedback-card">
+        <div class="table-container">
+            <table class="modern-table">
+                <thead>
+                    <tr>
+                        <th>User Reference</th>
+                        <th>Message</th>
+                        <th>Received At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="user-pill">#USR-@item.UserId</span>
+                                </td>
+                                <td>
+                                    <div class="message-content">@item.Message</div>
+                                </td>
+                                <td>
+                                    <div class="timestamp">
+                                        <i class="far fa-clock mr-1" style="color: var(--accent-primary)"></i>
+                                        @item.Date?.ToString("dd MMM yyyy, HH:mm")
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="3">
+                                <div class="empty-state">
+                                    <i class="fas fa-ghost fa-4x"></i>
+                                    <h4>No data available</h4>
+                                    <p>When users send feedback, they will appear here.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

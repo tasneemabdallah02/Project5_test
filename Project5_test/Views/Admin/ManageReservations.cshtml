@@ -1,61 +1,371 @@
 ﻿@model IEnumerable<Project5_test.Models.RoomReservation>
+@{
+    Layout = "/Views/Shared/_LayoutDash.cshtml";
+}
 
-<h2>Manage Room Reservations</h2>
+<style>
+    /* الحاوية الرئيسية */
+    .reservation-page {
+        padding: 2rem;
+        min-height: 100vh;
+        background-color: var(--bg-primary);
+        transition: background-color var(--transition-speed);
+    }
+    /* رأس الصفحة */
+    .reservation-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
 
-<table class="table table-bordered">
-    <thead>
-        <tr>
-            <th>User Name</th>
-            <th>Room Name</th>
-            <th>Date</th>
-            <th>Time</th>
-            <th>Status</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>@item.User?.FirstName</td> @* تأكد من اسم الحقل في جدول اليوزر (Name أو UserName) *@
-                <td>@item.Room?.RoomName</td>
-                <td>@item.ReservationDate?.ToString("yyyy-MM-dd")</td>
-                <td>@item.StartTime - @item.EndTime</td>
-                <td>
-                    @if (item.StatusId == 1)
-                    {
-                        <span class="badge bg-warning">Pending</span>
-                    }
-                    else if (item.StatusId == 2)
-                    {
-
-                        <span class="badge bg-success">Approved</span>
-                    }
-                    else
-                    {
-
-                        <span class="badge bg-danger">Rejected</span>
-                    }
-                </td>
-                <td>
-                    @if (item.StatusId == 1) // الأزرار تظهر فقط إذا كانت الحالة "انتظار"
-                    {
-                        <form asp-action="ApproveReservation" method="post" style="display:inline;">
-                            <input type="hidden" name="id" value="@item.ReservationId" />
-                            <button type="submit" class="btn btn-success btn-sm">Approve</button>
-                        </form>
-
-                        <form asp-action="RejectReservation" method="post" style="display:inline;">
-                            <input type="hidden" name="id" value="@item.ReservationId" />
-                            <button type="submit" class="btn btn-danger btn-sm">Reject</button>
-                        </form>
-                    }
-                    else
-                    {
-                        <span>No Actions</span>
-                    }
-                </td>
-            </tr>
+        .reservation-header h2 {
+            color: var(--text-primary);
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: -0.5px;
         }
-    </tbody>
-</table>
+
+    .count-indicator {
+        background: var(--gradient-primary);
+        color: white;
+        padding: 0.5rem 1.25rem;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        box-shadow: var(--neon-glow);
+    }
+
+    /* بطاقة الجدول */
+    .reservation-card {
+        background-color: var(--bg-secondary);
+        border-radius: 16px;
+        border: 1px solid var(--bg-tertiary);
+        box-shadow: var(--card-shadow);
+        overflow: hidden;
+        transition: all var(--transition-speed);
+    }
+
+    /* تنسيق الجدول */
+    .table-container {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .modern-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+        .modern-table thead {
+            background-color: var(--bg-tertiary);
+        }
+
+        .modern-table th {
+            padding: 1.25rem;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            border-bottom: 1px solid var(--bg-tertiary);
+        }
+
+        .modern-table td {
+            padding: 1.25rem;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--bg-tertiary);
+            vertical-align: middle;
+        }
+
+        .modern-table tbody tr {
+            transition: background-color var(--transition-speed);
+        }
+
+            .modern-table tbody tr:hover {
+                background-color: rgba(109, 90, 205, 0.05);
+            }
+
+    /* عناصر مخصصة */
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .user-avatar {
+        width: 35px;
+        height: 35px;
+        background: var(--gradient-primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 0.8rem;
+    }
+
+    .status-badge {
+        padding: 0.4rem 0.8rem;
+        border-radius: 8px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        display: inline-block;
+        min-width: 85px;
+        text-align: center;
+    }
+
+    .status-pending {
+        background: rgba(255, 165, 2, 0.15);
+        color: var(--warning);
+        border: 1px solid var(--warning);
+    }
+
+    .status-approved {
+        background: rgba(46, 213, 115, 0.15);
+        color: var(--success);
+        border: 1px solid var(--success);
+    }
+
+    .status-rejected {
+        background: rgba(255, 71, 87, 0.15);
+        color: var(--danger);
+        border: 1px solid var(--danger);
+    }
+
+    .status-completed {
+        background: rgba(67, 97, 238, 0.15);
+        color: var(--accent-secondary);
+        border: 1px solid var(--accent-secondary);
+    }
+
+    .action-btns {
+        display: flex;
+        gap: 8px;
+    }
+
+    .btn-action {
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.8rem;
+    }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+    .btn-approve {
+        background-color: var(--success);
+        color: white;
+    }
+
+    .btn-reject {
+        background-color: var(--danger);
+        color: white;
+    }
+
+    .btn-complete {
+        background-color: var(--warning);
+        color: #000;
+    }
+
+    .time-slot {
+        font-family: monospace;
+        background: var(--bg-tertiary);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.85rem;
+    }
+
+    .info-label {
+        color: var(--text-secondary);
+        font-size: 0.8rem;
+    }
+
+    /* Loading Overlay */
+    .row-loading {
+        opacity: 0.5;
+        pointer-events: none;
+    }
+
+    @@media (max-width: 768px) {
+        .reservation-page {
+            padding: 1rem;
+        }
+    }
+</style>
+
+<div class="reservation-page">
+    <div class="reservation-header">
+        <h2>Room <span style="color: var(--accent-primary)">Reservations</span></h2>
+        <div class="count-indicator">
+            <i class="fas fa-door-open mr-2"></i> @(Model?.Count() ?? 0) Reservations
+        </div>
+    </div>
+
+    <div class="reservation-card">
+        <div class="table-container">
+            <table class="modern-table">
+                <thead>
+                    <tr>
+                        <th>User Name</th>
+                        <th>Room Name</th>
+                        <th>Date</th>
+                        <th>Time Slot</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="reservation-body">
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var reservation in Model)
+                        {
+                            <tr id="row-@reservation.ReservationId">
+                                <td>
+                                    <div class="user-info">
+                                        <div class="user-avatar">@(reservation.User?.FirstName?.Substring(0, 1) ?? "?")</div>
+                                        <span>@reservation.User?.FirstName</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="font-weight: 600; color: var(--accent-secondary)">@reservation.Room?.RoomName</div>
+                                </td>
+                                <td>
+                                    <div style="color: var(--text-secondary); font-size: 0.85rem;">
+                                        <i class="far fa-calendar-alt mr-1"></i>
+                                        @reservation.ReservationDate?.ToString("yyyy-MM-dd")
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="time-slot">
+                                        <i class="far fa-clock mr-1" style="font-size: 0.7rem"></i>
+                                        @reservation.StartTime 
+                                    </span>
+                                </td>
+                                <td class="status-cell">
+                                    @{
+                                        var statusClass = "status-pending";
+                                        var statusText = "Pending";
+                                        if (reservation.StatusId == 2) { statusClass = "status-approved"; statusText = "Confirmed"; }
+                                        else if (reservation.StatusId == 3) { statusClass = "status-completed"; statusText = "Completed"; }
+                                        else if (reservation.StatusId == 4) { statusClass = "status-rejected"; statusText = "Rejected"; }
+                                    }
+                                    <span class="status-badge @statusClass">@statusText</span>
+                                </td>
+                                <td class="action-cell">
+                                    <div class="action-btns">
+                                        @if (reservation.StatusId == 1)
+                                        {
+                                            <form asp-controller="Books" asp-action="ApproveRoom" method="post" style="display:inline;">
+                                                @* @Html.AntiForgeryToken() *@
+                                                <input type="hidden" name="reservationId" value="@reservation.ReservationId" />
+                                                <button type="submit" class="btn-action btn-approve">
+                                                    <i class="fas fa-check"></i> Approve
+                                                </button>
+                                            </form>
+
+                                            <!-- Reject -->
+                                            <form asp-controller="Books" asp-action="RejectRoom" method="post" style="display:inline;">
+                                                @* @Html.AntiForgeryToken() *@
+                                                <input type="hidden" name="reservationId" value="@reservation.ReservationId" />
+                                                <button type="submit" class="btn-action btn-reject">
+                                                    <i class="fas fa-times"></i> Reject
+                                                </button>
+                                            </form>
+                                        }
+                                        else if (reservation.StatusId == 2)
+                                        {
+                                            <!-- Complete -->
+                                            <form asp-controller="Books" asp-action="CompleteRoom" method="post" style="display:inline;">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="reservationId" value="@reservation.ReservationId" />
+                                                <button type="submit" class="btn-action btn-complete">
+                                                    <i class="fas fa-flag-checkered"></i> Complete
+                                                </button>
+                                            </form>
+                                        }
+                                        else if (reservation.StatusId == 3)
+                                        {
+                                            <span class="info-label"><i class="fas fa-check-double" style="color: var(--success)"></i> Done</span>
+                                        }
+                                        else if (reservation.StatusId == 4)
+                                        {
+                                            <span class="info-label"><i class="fas fa-ban" style="color: var(--danger)"></i> Rejected</span>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6">
+                                <div style="padding: 4rem; text-align: center; color: var(--text-secondary);">
+                                    <i class="fas fa-calendar-times fa-3x mb-3" style="color: var(--bg-tertiary)"></i>
+                                    <p>No reservations found.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+                                    </div>
+<script>
+        @if (TempData["RoomRequestSuccessMessage"] != null)
+    {
+            <text>
+                alert("@TempData["RoomRequestSuccessMessage"]");
+            </text>
+    }
+        row.classList.add(&#39;row-loading&#39;);
+
+        try {
+            const formData = new FormData();
+            formData.append(&#39;reservationId&#39;, id);
+
+            const response = await fetch(`/${controller}/${action}`, {
+                method: &#39;POST&#39;,
+                body: formData
+            });
+
+            if (response.ok) {
+                // تحديث الواجهة بناءً على العملية
+                if (action === &#39;ConfirmRoom&#39;) {
+                    statusCell.innerHTML = &#39;&lt;span class=&quot;status-badge status-approved&quot;&gt;Confirmed&lt;/span&gt;&#39;;
+                    actionCell.innerHTML = `
+                        &lt;div class=&quot;action-btns&quot;&gt;
+                            &lt;button onclick=&quot;updateStatus(${id}, &#39;CompleteRoom&#39;, &#39;Books&#39;)&quot; class=&quot;btn-action btn-complete&quot;&gt;
+                                &lt;i class=&quot;fas fa-flag-checkered&quot;&gt;&lt;/i&gt; Complete
+                            &lt;/button&gt;
+                        &lt;/div&gt;`;
+                } else if (action === &#39;RejectRoom&#39;) {
+                    statusCell.innerHTML = &#39;&lt;span class=&quot;status-badge status-rejected&quot;&gt;Rejected&lt;/span&gt;&#39;;
+                    actionCell.innerHTML = &#39;&lt;span class=&quot;info-label&quot;&gt;&lt;i class=&quot;fas fa-ban&quot; style=&quot;color: var(--danger)&quot;&gt;&lt;/i&gt; Rejected&lt;/span&gt;&#39;;
+                } else if (action === &#39;CompleteRoom&#39;) {
+                    statusCell.innerHTML = &#39;&lt;span class=&quot;status-badge status-completed&quot;&gt;Completed&lt;/span&gt;&#39;;
+                    actionCell.innerHTML = &#39;&lt;span class=&quot;info-label&quot;&gt;&lt;i class=&quot;fas fa-check-double&quot; style=&quot;color: var(--success)&quot;&gt;&lt;/i&gt; Done&lt;/span&gt;&#39;;
+                }
+            } else {
+                alert(&quot;Error updating reservation. Please try again.&quot;);
+            }
+        } catch (error) {
+            console.error(&quot;Error:&quot;, error);
+            alert(&quot;Connection error.&quot;);
+        } finally {
+            row.classList.remove(&#39;row-loading&#39;);
+        }
+    </script>

@@ -13,5 +13,7 @@ public partial class Feedback
 
     public DateTime? Date { get; set; }
 
+    public DateOnly? DateCreated { get; set; }
+
     public virtual User? User { get; set; }
 }

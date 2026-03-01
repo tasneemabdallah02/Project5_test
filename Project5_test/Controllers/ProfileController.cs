@@ -20,7 +20,7 @@ namespace Project5_test.Controllers
         public IActionResult Index()
         {
             var userId = HttpContext.Session.GetInt32("UserId");
-            if (userId==null)
+            if (userId == null)
             {
                 return RedirectToAction("Login", "Account");
             }
@@ -35,14 +35,19 @@ namespace Project5_test.Controllers
 
             return View(user);
         }
+        [HttpGet]
         public IActionResult Edit(int id)
         {
             var user = _context.Users.Find(id);
+
+            if (user == null)
+                return RedirectToAction("Index");
+
             return View(user);
         }
 
         [HttpPost]
-        public IActionResult Edit(User model, string confirmPassword)
+        public IActionResult Edit(User model, string confirmPassword, IFormFile profileImage)
         {
             var user = _context.Users.Find(model.UserId);
 
@@ -53,45 +58,86 @@ namespace Project5_test.Controllers
             user.LastName = model.LastName;
             user.Phone = model.Phone;
 
+            if (profileImage != null && profileImage.Length > 0)
+            {
+                string folder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/Images");
+
+                if (!Directory.Exists(folder))
+                    Directory.CreateDirectory(folder);
+
+                string fileName = Guid.NewGuid().ToString() + Path.GetExtension(profileImage.FileName);
+                string path = Path.Combine(folder, fileName);
+
+                using (var stream = new FileStream(path, FileMode.Create))
+                {
+                    profileImage.CopyTo(stream);
+                }
+
+                user.ProfilePicture = "/Images/" + fileName;
+            }
+
             _context.SaveChanges();
 
             TempData["Success"] = "Profile updated successfully.";
             return RedirectToAction("Index");
         }
+        [HttpGet]
+        public IActionResult ResetPassword()
+        {
+            return View(new PasswordResetViewModel());
+        }
 
         [HttpPost]
-        public IActionResult ResetPassword(string oldPassword, string newPassword, string confirmPassword)
+        [ValidateAntiForgeryToken]
+        public IActionResult ResetPassword(PasswordResetViewModel model)
         {
             var userId = HttpContext.Session.GetInt32("UserId");
-
             if (userId == null)
                 return RedirectToAction("Login", "Account");
 
             var user = _context.Users.Find(userId);
-
             if (user == null)
                 return RedirectToAction("Login", "Account");
 
-            bool isOldPasswordCorrect = BCrypt.Net.BCrypt.Verify(oldPassword, user.Password);
+            bool oldPasswordValid = false;
+            bool hashValid = true;
+            string storedHash = user.Password;
 
-            if (!isOldPasswordCorrect)
+            if (storedHash.StartsWith("$2y$"))
+                storedHash = "$2a$" + storedHash.Substring(4);
+
+            try
             {
-                ViewBag.Error = "Old password is incorrect.";
-                return View();
+                oldPasswordValid = BCrypt.Net.BCrypt.Verify(model.OldPassword, storedHash);
+            }
+            catch (BCrypt.Net.SaltParseException)
+            {
+                hashValid = false;
             }
 
-            if (newPassword != confirmPassword)
+            if (hashValid && !oldPasswordValid)
             {
-                ViewBag.Error = "New passwords do not match.";
-                return View();
+                model.ErrorMessage = "Old password is incorrect.";
+                return View(model);
             }
 
-            user.Password = BCrypt.Net.BCrypt.HashPassword(newPassword);
+            if (model.NewPassword != model.ConfirmPassword)
+            {
+                model.ErrorMessage = "New passwords do not match.";
+                return View(model);
+            }
+
+            user.Password = BCrypt.Net.BCrypt.HashPassword(model.NewPassword);
             _context.SaveChanges();
 
-            ViewBag.Success = "Password updated successfully!";
-            return View();
-        }
+            if (!hashValid)
+                model.SuccessMessage = "Password updated successfully! (Previous hash was invalid and has been reset)";
+            else
+                model.SuccessMessage = "Password updated successfully!";
 
+            model.OldPassword = model.NewPassword = model.ConfirmPassword = string.Empty;
+
+            return View(model);
+        }
     }
-}
+    }

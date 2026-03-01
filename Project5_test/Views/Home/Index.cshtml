@@ -20,8 +20,8 @@
         body {
             font-family: 'Poppins', sans-serif;
             color: var(--text-dark);
-            height: 100vh;
-            overflow-x: hidden;
+        background: radial-gradient(79.44% 111.72% at 20.56% 46.73%, #FFFFFF 0%, #040404 36.22%, #818181 87.92%);
+        overflow-x: hidden;
             position: relative;
         }
 
@@ -30,47 +30,10 @@
             position: fixed;
             top: 0;
             right: 0;
-            width: 41%; /* Matches the visual split in the image */
+            width: 41%; 
             height: 100%;
-            background-color: var(--bg-tan);
+        background-color: #161616;
             z-index: -1;
-        }
-
-        /* Header Styles */
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 80px;
-            background-color: var(--bg-tan); /* Header is full-width tan background */
-        }
-
-        .logo {
-            font-family: 'Pinyon Script', cursive;
-            font-size: 3rem;
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            align-items: center;
-            gap: 30px;
-        }
-
-            nav ul li a {
-                text-decoration: none;
-                color: var(--text-dark);
-                font-weight: 400;
-            }
-
-        .login-btn {
-            background-color: var(--button-brown);
-            border: none;
-            padding: 8px 25px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-family: 'Poppins', sans-serif;
-            opacity: 0.8;
         }
 
         /* Main Layout */
@@ -103,7 +66,7 @@
         }
 
         .cta-btn {
-            background-color: var(--button-brown);
+        background-color: #FFAB00;
             color: #333;
             border: none;
             padding: 12px 40px;
@@ -122,11 +85,11 @@
         }
 
         .accent-card {
-            width: 350px;
-            height: 450px;
-        background-color: #E3D5CC;
+            width: 370px;
+            height: 470px;
+        background-color: #2D2D2D;
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.09);
         }
 
         .floating-book {
@@ -168,18 +131,7 @@
     <!-- Main Background Split -->
     <div class="bg-split"></div>
 
-    @* <header>
-        <div class="logo">Book</div>
-        <nav>
-            <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Peofile</a></li> <!-- Kept typo from image -->
-                <li><a href="#">Contact</a></li>
-                <li><a href="#">About</a></li>
-                <li><button class="login-btn">Login</button></li>
-            </ul>
-        </nav>
-    </header> *@
+
 
     <main class="container">
         <section class="hero-content">
@@ -193,6 +145,4 @@
         <section class="hero-image">
             <div class="accent-card"></div>
             <img src="/Images/bookhome.png" alt="Open Book" class="floating-book">
-        </section>
-    </main>
-
+  

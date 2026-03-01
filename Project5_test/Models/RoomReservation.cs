@@ -11,13 +11,15 @@ public partial class RoomReservation
 
     public int? RoomId { get; set; }
 
-    public DateOnly? ReservationDate { get; set; }
+    public DateTime? ReservationDate { get; set; }
 
     public TimeOnly? StartTime { get; set; }
 
     public TimeOnly? EndTime { get; set; }
 
     public int? StatusId { get; set; }
+
+    public string? RoomReservation1 { get; set; }
 
     public virtual Room? Room { get; set; }
 
